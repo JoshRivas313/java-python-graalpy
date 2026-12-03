@@ -1,0 +1,289 @@
+openapi: 3.1.0
+info:
+  title: DataBridge API
+  description: "Educational API: sales CSV analysis with pandas running inside the\
+    \ JVM via GraalPy. Local use only: no authentication."
+  version: v1
+servers:
+- url: http://127.0.0.1:8091
+  description: Generated server url
+tags:
+- name: csv-analyses
+  description: Analyze a sales CSV
+- name: csv-cleanups
+  description: Clean a sales CSV
+- name: runtime
+  description: Live runtime information
+paths:
+  /api/v1/csv-cleanups:
+    post:
+      tags:
+      - csv-cleanups
+      summary: Clean a sales CSV
+      description: "Same rules as csv-analyses. Returns product,quantity,price,amount\
+        \ for valid rows. Cells starting with = + - @ are prefixed with ' to avoid\
+        \ spreadsheet formula injection."
+      operationId: clean
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+              required:
+              - file
+      responses:
+        "200":
+          description: Cleaned CSV
+          content:
+            text/csv:
+              schema:
+                type: string
+                example: |-
+                  product,quantity,price,amount
+                  Laptop,2,2500,5000
+        "400":
+          description: Missing/empty file or wrong CSV structure
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "406":
+          description: Accept does not include text/csv
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "413":
+          description: File larger than 10 MiB
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "415":
+          description: "Request is not multipart/form-data, or the file part type\
+            \ is not CSV"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "500":
+          description: Unexpected error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: Runtime starting or busy; retry after the Retry-After header
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/v1/csv-analyses:
+    post:
+      tags:
+      - csv-analyses
+      summary: Analyze a sales CSV
+      description: "Synchronous. Required columns: product, quantity, price. Max 10\
+        \ MiB, UTF-8. Nothing is stored; repeating the request gives an equivalent\
+        \ result."
+      operationId: analyze
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+              required:
+              - file
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisResponse"
+        "400":
+          description: Missing/empty file or wrong CSV structure
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "406":
+          description: Accept does not include application/json
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "413":
+          description: File larger than 10 MiB
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "415":
+          description: "Request is not multipart/form-data, or the file part type\
+            \ is not CSV"
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "500":
+          description: Unexpected error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: Runtime starting or busy; retry after the Retry-After header
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/v1/runtime:
+    get:
+      tags:
+      - runtime
+      summary: Live runtime information
+      description: "Read from the running interpreter. Educational endpoint: it exposes\
+        \ process ids, so keep it local or protect it before any wider exposure."
+      operationId: runtime
+      responses:
+        "200":
+          description: Runtime information
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RuntimeResponse"
+        "406":
+          description: Accept does not include application/json
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "503":
+          description: Runtime starting or busy; retry after the Retry-After header
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: "RFC 9457 problem details, application/problem+json"
+      properties:
+        type:
+          type: string
+          example: urn:databridge:problem:invalid-csv-structure
+        title:
+          type: string
+          example: Invalid CSV
+        status:
+          type: integer
+          format: int32
+          example: 400
+        detail:
+          type: string
+          example: "Required columns are missing: price"
+        instance:
+          type: string
+          example: /api/v1/csv-analyses
+        code:
+          type: string
+          description: "Stable code: EMPTY_FILE, MISSING_FILE_PART, INVALID_CSV_STRUCTURE,\
+            \ FILE_TOO_LARGE, UNSUPPORTED_MEDIA_TYPE, NOT_ACCEPTABLE, PYTHON_EXECUTION_ERROR,\
+            \ INTERNAL_ERROR, RUNTIME_UNAVAILABLE, RUNTIME_BUSY"
+          example: INVALID_CSV_STRUCTURE
+    AnalysisResponse:
+      type: object
+      properties:
+        fileName:
+          type: string
+          description: Sanitized echo of the uploaded file name
+          example: sales-dirty.csv
+        summary:
+          $ref: "#/components/schemas/SummaryResponse"
+        quality:
+          $ref: "#/components/schemas/QualityResponse"
+        analytics:
+          $ref: "#/components/schemas/AnalyticsResponse"
+    AnalyticsResponse:
+      type: object
+      properties:
+        totalSales:
+          type: number
+          format: double
+          example: 5325.0
+        averageSale:
+          type: number
+          format: double
+          description: 0.0 when there are no valid rows
+          example: 1775.0
+        topProduct:
+          type:
+          - string
+          - "null"
+          description: Highest accumulated amount; null when there are no valid rows
+          example: Laptop
+    QualityResponse:
+      type: object
+      properties:
+        duplicateRows:
+          type: integer
+          format: int32
+          description: Rows identical to an earlier row (first one is kept)
+          example: 1
+        invalidRows:
+          type: integer
+          format: int32
+          description: Non-duplicate rows with an empty product or a bad quantity/price
+          example: 2
+    SummaryResponse:
+      type: object
+      properties:
+        originalRows:
+          type: integer
+          format: int32
+          example: 6
+        validRows:
+          type: integer
+          format: int32
+          example: 3
+        removedRows:
+          type: integer
+          format: int32
+          description: originalRows - validRows (duplicates + invalid)
+          example: 3
+    RuntimeResponse:
+      type: object
+      properties:
+        implementation:
+          type: string
+          example: graalpy
+        pythonVersion:
+          type: string
+          example: 3.13.14
+        pandasVersion:
+          type: string
+          example: 3.0.3
+        javaVersion:
+          type: string
+          example: 22.0.1
+        javaPid:
+          type: integer
+          format: int64
+          example: 35704
+        pythonPid:
+          type: integer
+          format: int64
+          example: 35704
+        embedded:
+          type: boolean
+          description: true when Java and Python report the same process id

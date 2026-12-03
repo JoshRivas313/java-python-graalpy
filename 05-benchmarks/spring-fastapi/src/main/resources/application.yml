@@ -1,0 +1,15 @@
+server:
+  address: 127.0.0.1
+  port: 8102
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+fastapi:
+  base-url: http://127.0.0.1:8101

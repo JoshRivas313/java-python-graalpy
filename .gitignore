@@ -33,3 +33,6 @@ Thumbs.db
 05-benchmarks/graalpy-standalone/dist/
 05-benchmarks/**/.venv/
 05-benchmarks/**/target/
+.compat-site/
+.run/
+.run-*.log

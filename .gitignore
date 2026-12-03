@@ -38,3 +38,4 @@ Thumbs.db
 .run-*.log
 05-benchmarks/graalpy-standalone/site-packages/
 05-benchmarks/jdk25/
+05-benchmarks/graalvm-ce25/

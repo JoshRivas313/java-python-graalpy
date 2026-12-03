@@ -40,5 +40,7 @@ Raw measurements: `results/raw/`. Close other heavy applications first; each sce
 - **JDK and the optimizing runtime.** The main D/C runs use Oracle JDK 22. D was repeated on Temurin 25.0.5.1 (`BENCH_JAVA`/`BENCH_TAG=jdk25`
   in `orchestrate.py`): it did not get faster. With a stock OpenJDK 25 the official docs list the optimizing runtime for embedded
   GraalPy as *polyglot isolate only*; the plain embedding still uses the interpreter-only fallback (the engine warns about it with
-  `-XX:+EnableJVMCI` too). GraalVM CE/Oracle GraalVM 25 and polyglot isolates were NOT measured, so no claim is made about them.
+  `-XX:+EnableJVMCI` too). GraalVM CE 25.0.2 was downloaded and tried: its compiler (25.0.2) is rejected by GraalPy 25.3.4.1 ("Version check failed"), and
+  forcing it fails with `UnsatisfiedLinkError`, so there is **no** optimized-runtime measurement (see `blocked` in `results/summary.json`).
+  Oracle GraalVM 25 and polyglot isolates were not tried, so no claim is made about them.
 - No confidence intervals, no repeated sessions: treat differences smaller than about 2x as noise.

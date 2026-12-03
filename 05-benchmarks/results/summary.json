@@ -76,7 +76,9 @@
       "all_equal": true
     }
   },
-  "blocked": {},
+  "blocked": {
+    "D on GraalVM CE 25.0.2 (optimizing runtime)": "Blocked: GraalVM CE JDK 25.0.2 (compiler 25.0.2) is rejected by polyglot/GraalPy 25.3.4.1 ('Version check failed'), and the only GraalPy line with pandas wheels for Windows is 25.3. Forcing it with -Dpolyglotimpl.DisableVersionChecks=true fails with UnsatisfiedLinkError in TruffleToLibGraalCalls (unsupported combination). Polyglot isolates were not tried."
+  },
   "comparison_rules": [
     "Compare C with D on HTTP latency; A and B are in-process calls and are NOT comparable to HTTP latency",
     "RSS is the Windows working set; C sums two processes",

@@ -355,6 +355,7 @@ def cmd_finalize():
         for m in r["memory"]:
             memory.append({"scenario": sc, "process": m["process"], "state": m["state"], "rss_mb": m["rss_mb"], "peak_wset_mb": m["peak_wset_mb"]})
 
+    blocked.update(load("blocked") or {})
     write_csv("startup.csv", ["scenario", "metric", "value_ms", "notes"], startup)
     write_csv("latency.csv", ["scenario", "kind", "dataset", "mode", "requests", "p50_ms", "p95_ms", "min_ms", "max_ms", "errors"], latency)
     write_csv("memory.csv", ["scenario", "process", "state", "rss_mb", "peak_wset_mb"], memory)

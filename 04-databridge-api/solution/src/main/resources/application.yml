@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: databridge
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+      file-size-threshold: 1MB
+
+server:
+  address: 127.0.0.1      # educational app: not exposed on the network by default
+  port: 8091
+  tomcat:
+    max-swallow-size: 16MB   # lets Tomcat finish reading an oversized upload so the client receives the 413
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  pattern:
+    level: "%5p [%X{requestId:-}]"
+
+databridge:
+  python-env: python-env   # folder created by graalpy-maven-plugin (venv + src)
+  csv:
+    max-rows: 200000
+    max-line-length: 4096
+  runtime:
+    queue-capacity: 4
+    queue-wait: 10s
+    request-timeout: 120s
+    retry-after-seconds: 5

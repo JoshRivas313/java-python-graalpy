@@ -1,0 +1,9 @@
+scenario,process,state,rss_mb,peak_wset_mb
+A: CPython + pandas,interpreter,peak working set during whole run,,98.8
+B: GraalPy Standalone + pandas,interpreter,peak working set during whole run,,1311.8
+D: Spring Boot + GraalPy (embedded),databridge (java),idle after ready,1444.2,1445.7
+D: Spring Boot + GraalPy (embedded),databridge (java),after load,2212.9,2213.9
+C: Spring Boot + FastAPI (HTTP between services),fastapi (python),idle after ready,94.4,94.4
+C: Spring Boot + FastAPI (HTTP between services),gateway (java),idle after ready,275.5,279.6
+C: Spring Boot + FastAPI (HTTP between services),fastapi (python),after load,100.3,123.0
+C: Spring Boot + FastAPI (HTTP between services),gateway (java),after load,263.2,289.0

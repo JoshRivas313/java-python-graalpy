@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-03 12:39:21",
+  "os": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+  "cpu_logical_cores": 16,
+  "ram_gb": 27.9,
+  "java": "java version \"22.0.1\" 2024-04-16",
+  "java_flags": [
+    "--enable-native-access=ALL-UNNAMED",
+    "-Dpolyglot.engine.WarnInterpreterOnly=false"
+  ],
+  "jvm_heap_flags": "default (no -Xmx/-Xms)",
+  "cpython": "Python 3.13.5",
+  "graalpy_standalone": "GraalPy 3.13.14 (Oracle GraalVM Native 25.3.4.1)",
+  "graalpy_embedded": "org.graalvm.polyglot 25.3.4.1 on the JDK above (interpreter only: 25.3 needs JDK 25 for the optimizing runtime)",
+  "pandas": "3.0.3 in every scenario",
+  "numpy": "2.4.4 in every scenario",
+  "spring_boot": "3.5.16",
+  "datasets": {
+    "sales-100k.csv": {
+      "bytes": 1354298
+    },
+    "sales-10k.csv": {
+      "bytes": 135034
+    },
+    "sales-1k.csv": {
+      "bytes": 13601
+    },
+    "sales-dirty.csv": {
+      "bytes": 97
+    },
+    "sales-empty.csv": {
+      "bytes": 0
+    },
+    "sales-invalid.csv": {
+      "bytes": 33
+    },
+    "sales-negative.csv": {
+      "bytes": 59
+    },
+    "sales-valid.csv": {
+      "bytes": 155
+    }
+  },
+  "script_runs": 10,
+  "http_requests_per_dataset": {
+    "sales-1k": 20,
+    "sales-10k": 20,
+    "sales-100k": 3
+  },
+  "notes": [
+    "Single machine, other applications may be running",
+    "One run per scenario: no confidence intervals"
+  ]
+}

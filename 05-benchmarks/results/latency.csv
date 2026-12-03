@@ -1,0 +1,25 @@
+scenario,kind,dataset,mode,requests,p50_ms,p95_ms,min_ms,max_ms,errors
+A: CPython + pandas,in-process function call,sales-1k,first call,1,25.89,25.89,25.89,25.89,0
+A: CPython + pandas,in-process function call,sales-1k,later calls,9,17.7,19.0,17.3,19.0,0
+A: CPython + pandas,in-process function call,sales-10k,first call,1,57.64,57.64,57.64,57.64,0
+A: CPython + pandas,in-process function call,sales-10k,later calls,9,60.1,66.1,58.0,66.1,0
+A: CPython + pandas,in-process function call,sales-100k,first call,1,442.34,442.34,442.34,442.34,0
+A: CPython + pandas,in-process function call,sales-100k,later calls,9,480.4,542.5,451.0,542.5,0
+B: GraalPy Standalone + pandas,in-process function call,sales-1k,first call,1,1194.36,1194.36,1194.36,1194.36,0
+B: GraalPy Standalone + pandas,in-process function call,sales-1k,later calls,9,681.0,791.6,533.2,791.6,0
+B: GraalPy Standalone + pandas,in-process function call,sales-10k,first call,1,4550.39,4550.39,4550.39,4550.39,0
+B: GraalPy Standalone + pandas,in-process function call,sales-10k,later calls,9,4270.1,4838.1,3564.7,4838.1,0
+B: GraalPy Standalone + pandas,in-process function call,sales-100k,first call,1,32707.37,32707.37,32707.37,32707.37,0
+B: GraalPy Standalone + pandas,in-process function call,sales-100k,later calls,9,32658.7,36248.0,29625.9,36248.0,0
+D: Spring Boot + GraalPy (embedded),HTTP request,sales-1k,first request,1,1990.8,1990.8,1990.8,1990.8,0
+D: Spring Boot + GraalPy (embedded),HTTP request,sales-1k,later requests,20,361.8,752.4,245.5,1005.3,0
+D: Spring Boot + GraalPy (embedded),HTTP request,sales-10k,first request,1,1011.0,1011.0,1011.0,1011.0,0
+D: Spring Boot + GraalPy (embedded),HTTP request,sales-10k,later requests,20,1019.3,1425.5,862.0,1526.4,0
+D: Spring Boot + GraalPy (embedded),HTTP request,sales-100k,first request,1,7672.4,7672.4,7672.4,7672.4,0
+D: Spring Boot + GraalPy (embedded),HTTP request,sales-100k,later requests,3,7783.6,8259.6,7515.2,8259.6,0
+C: Spring Boot + FastAPI (HTTP between services),HTTP request,sales-1k,first request,1,304.3,304.3,304.3,304.3,0
+C: Spring Boot + FastAPI (HTTP between services),HTTP request,sales-1k,later requests,20,34.6,44.7,32.3,46.8,0
+C: Spring Boot + FastAPI (HTTP between services),HTTP request,sales-10k,first request,1,79.2,79.2,79.2,79.2,0
+C: Spring Boot + FastAPI (HTTP between services),HTTP request,sales-10k,later requests,20,78.6,94.6,74.7,105.1,0
+C: Spring Boot + FastAPI (HTTP between services),HTTP request,sales-100k,first request,1,532.7,532.7,532.7,532.7,0
+C: Spring Boot + FastAPI (HTTP between services),HTTP request,sales-100k,later requests,3,513.2,573.0,501.3,573.0,0

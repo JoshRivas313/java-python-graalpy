@@ -36,3 +36,4 @@ Thumbs.db
 .compat-site/
 .run/
 .run-*.log
+05-benchmarks/graalpy-standalone/site-packages/

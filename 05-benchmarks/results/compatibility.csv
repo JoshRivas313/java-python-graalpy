@@ -1,0 +1,9 @@
+library,version,runtime,platform,install,import,operation,result,error
+numpy,2.4.4,cpython,windows-amd64,ok,ok,ok,sum=499999500000 mean=499999.5,
+pandas,3.0.3,cpython,windows-amd64,ok,ok,ok,"groupby={'a': 4, 'b': 2}",
+requests,2.34.2,cpython,windows-amd64,ok,ok,ok,status=200 body=pong,
+pydantic,2.14.4,cpython,windows-amd64,ok,ok,ok,"validated={'product': 'Mouse', 'quantity': 5}",
+numpy,2.4.4,graalpy-standalone,windows-amd64,ok,ok,ok,sum=499999500000 mean=499999.5,
+pandas,3.0.3,graalpy-standalone,windows-amd64,ok,ok,ok,"groupby={'a': 4, 'b': 2}",
+requests,2.34.2,graalpy-standalone,windows-amd64,ok,ok,ok,status=200 body=pong,
+pydantic,1.10.27,graalpy-standalone,windows-amd64,ok,ok,failed,,AttributeError: type object 'Sale' has no attribute 'model_validate'

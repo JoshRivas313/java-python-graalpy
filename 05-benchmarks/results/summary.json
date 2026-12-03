@@ -1,0 +1,81 @@
+{
+  "equivalence_of_results": {
+    "sales-1k": {
+      "values": {
+        "A": {
+          "validRows": 971,
+          "totalSales": 4682046.16
+        },
+        "B": {
+          "validRows": 971,
+          "totalSales": 4682046.16
+        },
+        "D": {
+          "validRows": 971,
+          "totalSales": 4682046.16
+        },
+        "C": {
+          "validRows": 971,
+          "totalSales": 4682046.16
+        }
+      },
+      "all_equal": true
+    },
+    "sales-10k": {
+      "values": {
+        "A": {
+          "validRows": 9631,
+          "totalSales": 47983765.89
+        },
+        "B": {
+          "validRows": 9631,
+          "totalSales": 47983765.89
+        },
+        "D": {
+          "validRows": 9631,
+          "totalSales": 47983765.89
+        },
+        "C": {
+          "validRows": 9631,
+          "totalSales": 47983765.89
+        }
+      },
+      "all_equal": true
+    },
+    "sales-100k": {
+      "values": {
+        "A": {
+          "validRows": 91241,
+          "totalSales": 479436311.73
+        },
+        "B": {
+          "validRows": 91241,
+          "totalSales": 479436311.73
+        },
+        "D": {
+          "validRows": 91241,
+          "totalSales": 479436311.73
+        },
+        "C": {
+          "validRows": 91241,
+          "totalSales": 479436311.73
+        }
+      },
+      "all_equal": true
+    }
+  },
+  "blocked": {},
+  "comparison_rules": [
+    "Compare C with D on HTTP latency; A and B are in-process calls and are NOT comparable to HTTP latency",
+    "RSS is the Windows working set; C sums two processes",
+    "Single run per scenario on one machine"
+  ],
+  "files": [
+    "environment.json",
+    "startup.csv",
+    "latency.csv",
+    "memory.csv",
+    "concurrency.csv",
+    "compatibility.csv"
+  ]
+}

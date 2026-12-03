@@ -1,0 +1,516 @@
+{
+  "A": {
+    "label": "A: CPython + pandas",
+    "startup_import_pandas_ms": [
+      1727,
+      1646,
+      1649
+    ],
+    "process_wall_ms": 7372,
+    "peak_wset_mb": 98.8,
+    "events": [
+      {
+        "event": "startup",
+        "implementation": "cpython",
+        "import_pandas_ms": 1426.1
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 1,
+        "ms": 25.89,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 2,
+        "ms": 19.04,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 3,
+        "ms": 18.29,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 4,
+        "ms": 19.04,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 5,
+        "ms": 17.94,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 6,
+        "ms": 17.68,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 7,
+        "ms": 17.37,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 8,
+        "ms": 17.54,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 9,
+        "ms": 17.61,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 10,
+        "ms": 17.32,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 1,
+        "ms": 57.64,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 2,
+        "ms": 58.39,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 3,
+        "ms": 60.06,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 4,
+        "ms": 66.1,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 5,
+        "ms": 60.79,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 6,
+        "ms": 59.51,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 7,
+        "ms": 61.55,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 8,
+        "ms": 59.51,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 9,
+        "ms": 62.04,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 10,
+        "ms": 58.0,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 1,
+        "ms": 442.34,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 2,
+        "ms": 451.03,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 3,
+        "ms": 476.18,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 4,
+        "ms": 480.4,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 5,
+        "ms": 473.9,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 6,
+        "ms": 476.63,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 7,
+        "ms": 480.71,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 8,
+        "ms": 522.35,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 9,
+        "ms": 515.53,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 10,
+        "ms": 542.47,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      }
+    ]
+  },
+  "B": {
+    "label": "B: GraalPy Standalone + pandas",
+    "startup_import_pandas_ms": [
+      8085,
+      7560,
+      8068
+    ],
+    "process_wall_ms": 389182,
+    "peak_wset_mb": 1311.8,
+    "events": [
+      {
+        "event": "startup",
+        "implementation": "graalpy",
+        "import_pandas_ms": 7642.0
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 1,
+        "ms": 1194.36,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 2,
+        "ms": 691.13,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 3,
+        "ms": 681.03,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 4,
+        "ms": 697.85,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 5,
+        "ms": 791.63,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 6,
+        "ms": 681.52,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 7,
+        "ms": 558.83,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 8,
+        "ms": 608.3,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 9,
+        "ms": 577.31,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-1k",
+        "run": 10,
+        "ms": 533.18,
+        "validRows": 971,
+        "totalSales": 4682046.16
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 1,
+        "ms": 4550.39,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 2,
+        "ms": 3969.46,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 3,
+        "ms": 4270.07,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 4,
+        "ms": 4717.53,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 5,
+        "ms": 4838.08,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 6,
+        "ms": 3564.68,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 7,
+        "ms": 4555.56,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 8,
+        "ms": 3671.26,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 9,
+        "ms": 4542.07,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-10k",
+        "run": 10,
+        "ms": 4120.42,
+        "validRows": 9631,
+        "totalSales": 47983765.89
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 1,
+        "ms": 32707.37,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 2,
+        "ms": 29625.89,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 3,
+        "ms": 31464.56,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 4,
+        "ms": 32439.52,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 5,
+        "ms": 32576.55,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 6,
+        "ms": 33064.46,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 7,
+        "ms": 32658.7,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 8,
+        "ms": 33600.1,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 9,
+        "ms": 36247.96,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      },
+      {
+        "event": "run",
+        "dataset": "sales-100k",
+        "run": 10,
+        "ms": 33679.84,
+        "validRows": 91241,
+        "totalSales": 479436311.73
+      }
+    ]
+  }
+}

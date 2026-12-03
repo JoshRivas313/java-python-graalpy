@@ -1,0 +1,7 @@
+scenario,dataset,concurrency,requests,throughput_rps,p50_ms,p95_ms,errors,statuses
+D: Spring Boot + GraalPy (embedded),sales-1k,1,40,3.95,234.1,327.7,0,"{""200"": 40}"
+D: Spring Boot + GraalPy (embedded),sales-1k,4,40,4.35,853.0,1142.0,0,"{""200"": 40}"
+D: Spring Boot + GraalPy (embedded),sales-1k,8,40,32.99,751.3,1207.8,35,"{""503"": 35, ""200"": 5}"
+C: Spring Boot + FastAPI (HTTP between services),sales-1k,1,40,25.0,35.7,64.9,0,"{""200"": 40}"
+C: Spring Boot + FastAPI (HTTP between services),sales-1k,4,40,42.32,92.6,100.2,0,"{""200"": 40}"
+C: Spring Boot + FastAPI (HTTP between services),sales-1k,8,40,44.38,172.3,183.6,0,"{""200"": 40}"

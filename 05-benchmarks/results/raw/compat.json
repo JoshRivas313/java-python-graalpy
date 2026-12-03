@@ -1,0 +1,90 @@
+[
+  {
+    "library": "numpy",
+    "version": "2.4.4",
+    "runtime": "cpython",
+    "platform": "windows-amd64",
+    "install": "ok",
+    "import": "ok",
+    "operation": "ok",
+    "result": "sum=499999500000 mean=499999.5",
+    "error": ""
+  },
+  {
+    "library": "pandas",
+    "version": "3.0.3",
+    "runtime": "cpython",
+    "platform": "windows-amd64",
+    "install": "ok",
+    "import": "ok",
+    "operation": "ok",
+    "result": "groupby={'a': 4, 'b': 2}",
+    "error": ""
+  },
+  {
+    "library": "requests",
+    "version": "2.34.2",
+    "runtime": "cpython",
+    "platform": "windows-amd64",
+    "install": "ok",
+    "import": "ok",
+    "operation": "ok",
+    "result": "status=200 body=pong",
+    "error": ""
+  },
+  {
+    "library": "pydantic",
+    "version": "2.14.4",
+    "runtime": "cpython",
+    "platform": "windows-amd64",
+    "install": "ok",
+    "import": "ok",
+    "operation": "ok",
+    "result": "validated={'product': 'Mouse', 'quantity': 5}",
+    "error": ""
+  },
+  {
+    "library": "numpy",
+    "version": "2.4.4",
+    "runtime": "graalpy-standalone",
+    "platform": "windows-amd64",
+    "install": "ok",
+    "import": "ok",
+    "operation": "ok",
+    "result": "sum=499999500000 mean=499999.5",
+    "error": ""
+  },
+  {
+    "library": "pandas",
+    "version": "3.0.3",
+    "runtime": "graalpy-standalone",
+    "platform": "windows-amd64",
+    "install": "ok",
+    "import": "ok",
+    "operation": "ok",
+    "result": "groupby={'a': 4, 'b': 2}",
+    "error": ""
+  },
+  {
+    "library": "requests",
+    "version": "2.34.2",
+    "runtime": "graalpy-standalone",
+    "platform": "windows-amd64",
+    "install": "ok",
+    "import": "ok",
+    "operation": "ok",
+    "result": "status=200 body=pong",
+    "error": ""
+  },
+  {
+    "library": "pydantic",
+    "version": "1.10.27",
+    "runtime": "graalpy-standalone",
+    "platform": "windows-amd64",
+    "install": "ok",
+    "import": "ok",
+    "operation": "failed",
+    "result": "",
+    "error": "AttributeError: type object 'Sale' has no attribute 'model_validate'"
+  }
+]

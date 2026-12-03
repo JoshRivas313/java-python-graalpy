@@ -1,0 +1,6 @@
+scenario,metric,value_ms,notes
+A: CPython + pandas,interpreter start + import pandas (median of 3 processes),1649,"runs: [1727, 1646, 1649]"
+B: GraalPy Standalone + pandas,interpreter start + import pandas (median of 3 processes),8068,"runs: [8085, 7560, 8068]"
+D: Spring Boot + GraalPy (embedded),databridge process start to health UP,86126,
+C: Spring Boot + FastAPI (HTTP between services),fastapi process start to /health,6063,
+C: Spring Boot + FastAPI (HTTP between services),gateway process start to health UP,7843,

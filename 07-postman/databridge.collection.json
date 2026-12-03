@@ -213,7 +213,7 @@
             "exec": [
               "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
               "const b = pm.response.json();",
-              "pm.test(\"Rows counted\", () => { pm.expect(b.summary.originalRows).to.eql(102953); pm.expect(b.summary.validRows).to.be.above(0); });"
+              "pm.test(\"Rows counted\", () => { pm.expect(b.summary.originalRows).to.eql(102990); pm.expect(b.summary.validRows).to.be.above(0); });"
             ]
           }
         }

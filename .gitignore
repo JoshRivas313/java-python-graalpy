@@ -28,3 +28,8 @@ Thumbs.db
 
 # Generated on demand (python 06-datasets/generate_datasets.py --oversized)
 06-datasets/sales-oversized.csv
+
+# Benchmark tooling (downloaded / generated)
+05-benchmarks/graalpy-standalone/dist/
+05-benchmarks/**/.venv/
+05-benchmarks/**/target/

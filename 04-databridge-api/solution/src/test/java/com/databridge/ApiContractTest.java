@@ -133,7 +133,9 @@ class ApiContractTest extends AbstractApiTest {
             sum += Double.parseDouble(lines[i].split(",")[3]);
         }
         assertThat(sum).isEqualTo(analysis.at("/analytics/totalSales").asDouble(), org.assertj.core.data.Offset.offset(0.01));
-        assertThat(analysis.at("/summary/originalRows").asInt()).isEqualTo(1026);
+        assertThat(analysis.at("/summary/originalRows").asInt())
+                .isEqualTo(new String(csv, StandardCharsets.UTF_8).split("
+").length - 1);
     }
 
     // ---- analysis errors -------------------------------------------------------------------------

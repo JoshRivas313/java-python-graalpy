@@ -21,16 +21,22 @@ def write(name, text):
     (HERE / name).write_text(text, encoding="utf-8", newline="\n")
 
 
-def clean_rows(rng, n):
+def clean_rows(rng, n, vary_price=False):
+    """vary_price: +-20% around the list price, so exact duplicates stay rare (larger files)."""
     names = list(PRODUCTS)
-    return [(p := rng.choice(names), rng.randint(1, 20), PRODUCTS[p]) for _ in range(n)]
+    rows = []
+    for _ in range(n):
+        p = rng.choice(names)
+        price = f"{PRODUCTS[p] * rng.uniform(0.8, 1.2):.2f}" if vary_price else PRODUCTS[p]
+        rows.append((p, rng.randint(1, 20), price))
+    return rows
 
 
 def dirty_dataset(n, seed):
     """~3% exact duplicates, ~3% invalid (empty/non numeric/negative) rows."""
     rng = random.Random(seed)
     lines = []
-    for p, q, price in clean_rows(rng, n):
+    for p, q, price in clean_rows(rng, n, vary_price=True):
         r = rng.random()
         if r < 0.015:
             lines.append(f"{p},,{price}")

@@ -19,7 +19,8 @@ Common thread: sales CSV processing. Each folder runs on its own (there is no pa
 - GraalPy / Polyglot **25.3.4.1** — pandas 3.0.3 and numpy 2.4.4 wheels for GraalPy exist for 25.3 only
   (GraalPy wheel index). Newer GraalPy releases exist on Maven Central but have no pandas wheel there.
 - Spring Boot 3.5.16, springdoc 2.8.17, JDK 21 target (run with Oracle JDK 22), Maven 3.9.11 (wrapper).
-- GraalPy 25.3 asks for JDK 25 to use the optimizing compiler; on other JDKs it runs interpreted.
+- Embedded GraalPy 25.3 runs interpreter-only on Oracle JDK 22 and on Temurin 25 (checked); the optimizing runtime needs
+  GraalVM 25 or polyglot isolates per the official docs (not measured here).
 
 ## Quick start
 

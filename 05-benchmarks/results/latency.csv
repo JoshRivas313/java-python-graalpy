@@ -23,3 +23,9 @@ C: Spring Boot + FastAPI (HTTP between services),HTTP request,sales-10k,first re
 C: Spring Boot + FastAPI (HTTP between services),HTTP request,sales-10k,later requests,20,78.6,94.6,74.7,105.1,0
 C: Spring Boot + FastAPI (HTTP between services),HTTP request,sales-100k,first request,1,532.7,532.7,532.7,532.7,0
 C: Spring Boot + FastAPI (HTTP between services),HTTP request,sales-100k,later requests,3,513.2,573.0,501.3,573.0,0
+D: Spring Boot + GraalPy (embedded) [JDK 25],HTTP request,sales-1k,first request,1,1981.6,1981.6,1981.6,1981.6,0
+D: Spring Boot + GraalPy (embedded) [JDK 25],HTTP request,sales-1k,later requests,20,297.5,626.8,233.4,652.7,0
+D: Spring Boot + GraalPy (embedded) [JDK 25],HTTP request,sales-10k,first request,1,1301.9,1301.9,1301.9,1301.9,0
+D: Spring Boot + GraalPy (embedded) [JDK 25],HTTP request,sales-10k,later requests,20,1260.1,1483.4,1043.7,1648.2,0
+D: Spring Boot + GraalPy (embedded) [JDK 25],HTTP request,sales-100k,first request,1,9971.8,9971.8,9971.8,9971.8,0
+D: Spring Boot + GraalPy (embedded) [JDK 25],HTTP request,sales-100k,later requests,3,9724.7,9764.6,7525.2,9764.6,0

@@ -37,5 +37,8 @@ Raw measurements: `results/raw/`. Close other heavy applications first; each sce
 - 10 calls per dataset for A/B; 20 requests for 1k/10k and 3 for 100k at concurrency 1; the concurrency test uses
   40 requests of `sales-1k` with 1, 4 and 8 clients (keep-alive connections).
 - Throughput under errors (D at 8 clients returns many 503) counts rejected requests too: read it with the error column.
-- DataBridge ran on JDK 22 without the optimizing GraalPy runtime (needs JDK 25). Results on JDK 25 may differ; not measured.
+- **JDK and the optimizing runtime.** The main D/C runs use Oracle JDK 22. D was repeated on Temurin 25.0.5.1 (`BENCH_JAVA`/`BENCH_TAG=jdk25`
+  in `orchestrate.py`): it did not get faster. With a stock OpenJDK 25 the official docs list the optimizing runtime for embedded
+  GraalPy as *polyglot isolate only*; the plain embedding still uses the interpreter-only fallback (the engine warns about it with
+  `-XX:+EnableJVMCI` too). GraalVM CE/Oracle GraalVM 25 and polyglot isolates were NOT measured, so no claim is made about them.
 - No confidence intervals, no repeated sessions: treat differences smaller than about 2x as noise.

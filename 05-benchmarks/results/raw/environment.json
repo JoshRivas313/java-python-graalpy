@@ -1,11 +1,14 @@
 {
-  "date": "2026-12-03 12:39:21",
+  "java_alt": {
+    "jdk25": "openjdk version \"25.0.5.1\" 2026-11-17 LTS"
+  },
+  "date": "2026-12-03 14:13:37",
   "os": "Windows-11-10.0.26300-SP0",
   "machine": "AMD64",
   "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
   "cpu_logical_cores": 16,
   "ram_gb": 27.9,
-  "java": "java version \"22.0.1\" 2024-04-16",
+  "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
   "java_flags": [
     "--enable-native-access=ALL-UNNAMED",
     "-Dpolyglot.engine.WarnInterpreterOnly=false"
@@ -19,13 +22,13 @@
   "spring_boot": "3.5.16",
   "datasets": {
     "sales-100k.csv": {
-      "bytes": 1354298
+      "bytes": 1664340
     },
     "sales-10k.csv": {
-      "bytes": 135034
+      "bytes": 166778
     },
     "sales-1k.csv": {
-      "bytes": 13601
+      "bytes": 16689
     },
     "sales-dirty.csv": {
       "bytes": 97

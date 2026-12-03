@@ -38,7 +38,10 @@ DATABRIDGE_JAR = ROOT / "04-databridge-api" / "solution" / "target" / "databridg
 PYTHON_ENV = ROOT / "04-databridge-api" / "solution" / "python-env"
 GATEWAY_JAR = BENCH / "spring-fastapi" / "target" / "spring-fastapi-gateway-1.0.0.jar"
 SCRATCH = BENCH / ".run"
-JVM = ["java", "--enable-native-access=ALL-UNNAMED", "-Dpolyglot.engine.WarnInterpreterOnly=false"]
+JAVA = os.environ.get("BENCH_JAVA", "java")  # set BENCH_JAVA (and BENCH_TAG=jdk25) to repeat C and D on another JDK
+TAG = os.environ.get("BENCH_TAG", "")
+SUFFIX = f" [{TAG.upper().replace('JDK', 'JDK ')}]" if TAG else ""
+JVM = [JAVA, "--enable-native-access=ALL-UNNAMED", "-Dpolyglot.engine.WarnInterpreterOnly=false"]
 
 REQUESTS_PER = {"sales-1k": 20, "sales-10k": 20, "sales-100k": 3}
 SCRIPT_RUNS = 10
@@ -86,9 +89,11 @@ def mem_mb(pid):
 
 # ---------------------------------------------------------------------------- env
 def cmd_env():
-    java = sh(["java", "-version"]).stderr.splitlines()[0]
+    java = sh([JAVA, "-version"]).stderr.splitlines()[0]
     ds = {p.name: {"bytes": p.stat().st_size} for p in sorted(DATASETS.glob("sales-*.csv")) if "oversized" not in p.name}
-    save("environment", {
+    prev = load("environment") or {}
+    extra = {"java_alt": {**prev.get("java_alt", {}), TAG: java}} if TAG else {"java_alt": prev.get("java_alt", {})}
+    save("environment", {**extra,
         "date": time.strftime("%Y-%m-%d %H:%M:%S"),
         "os": platform.platform(), "machine": platform.machine(),
         "cpu": sh(["powershell", "-NoProfile", "-Command", "(Get-CimInstance Win32_Processor).Name"]).stdout.strip(),
@@ -193,9 +198,9 @@ def http_phase(label, port, path, procs):
 def cmd_http(which):
     res = load("http") or {}
     if "D" in which:
-        res["D"] = run_d()
+        res["D" + TAG] = run_d()
     if "C" in which:
-        res["C"] = run_c()
+        res["C" + TAG] = run_c()
     save("http", res)
     print(json.dumps({k: (v.get("blocked") or "ok") for k, v in res.items()}))
 
@@ -210,8 +215,8 @@ def run_d():
     try:
         ready = wait_health("http://127.0.0.1:8091/actuator/health", proc)
         if ready is None:
-            return {"label": "D: Spring Boot + GraalPy (embedded)", "blocked": "did not become healthy"}
-        res = http_phase("D: Spring Boot + GraalPy (embedded)", 8091, "/api/v1/csv-analyses", {"databridge (java)": proc})
+            return {"label": "D: Spring Boot + GraalPy (embedded)" + SUFFIX, "blocked": "did not become healthy"}
+        res = http_phase("D: Spring Boot + GraalPy (embedded)" + SUFFIX, 8091, "/api/v1/csv-analyses", {"databridge (java)": proc})
         res["startup_ms"] = {"databridge process start to health UP": ready}
         return res
     finally:
@@ -230,11 +235,11 @@ def run_c():
         fa_ready = wait_health("http://127.0.0.1:8101/health", fa)
         if fa_ready is None:
             return {"label": "C", "blocked": "FastAPI did not start"}
-        gw = start(JVM[:1] + ["-jar", str(GATEWAY_JAR)], "gateway.log")
+        gw = start([JAVA, "-jar", str(GATEWAY_JAR)], "gateway.log")
         gw_ready = wait_health("http://127.0.0.1:8102/actuator/health", gw)
         if gw_ready is None:
             return {"label": "C", "blocked": "gateway did not start"}
-        res = http_phase("C: Spring Boot + FastAPI (HTTP between services)", 8102, "/api/v1/csv-analyses",
+        res = http_phase("C: Spring Boot + FastAPI (HTTP between services)" + SUFFIX, 8102, "/api/v1/csv-analyses",
                          {"fastapi (python)": fa, "gateway (java)": gw})
         res["startup_ms"] = {"fastapi process start to /health": fa_ready, "gateway process start to health UP": gw_ready}
         return res
@@ -292,6 +297,10 @@ def stats(ms):
             "min_ms": round(s[0], 1), "max_ms": round(s[-1], 1)}
 
 
+def scen_id(label):
+    return label.split(":")[0] + ("@JDK25" if "JDK 25" in label else "")
+
+
 def cmd_finalize():
     env = load("environment")
     (RESULTS / "environment.json").write_text(json.dumps(env, indent=2), encoding="utf-8")
@@ -317,7 +326,7 @@ def cmd_finalize():
             st = stats([x["ms"] for x in runs[1:]])
             latency.append({"scenario": sc, "kind": "in-process function call", "dataset": ds, "mode": "later calls",
                             "requests": len(runs) - 1, **st, "errors": 0})
-            results.setdefault(ds, {})[sc[0]] = {"validRows": runs[0]["validRows"], "totalSales": runs[0]["totalSales"]}
+            results.setdefault(ds, {})[scen_id(sc)] = {"validRows": runs[0]["validRows"], "totalSales": runs[0]["totalSales"]}
         memory.append({"scenario": sc, "process": "interpreter", "state": "peak working set during whole run",
                        "rss_mb": "", "peak_wset_mb": r["peak_wset_mb"]})
 
@@ -338,7 +347,7 @@ def cmd_finalize():
                             "min_ms": rep.get("min_ms", ""), "max_ms": rep.get("max_ms", ""), "errors": rep["errors"]})
             if item["result"]:
                 a = item["result"]
-                results.setdefault(item["dataset"], {})[sc[0]] = {"validRows": a["summary"]["validRows"], "totalSales": a["analytics"]["totalSales"]}
+                results.setdefault(item["dataset"], {})[scen_id(sc)] = {"validRows": a["summary"]["validRows"], "totalSales": a["analytics"]["totalSales"]}
         for c in r["concurrency"]:
             conc.append({"scenario": sc, "dataset": "sales-1k", "concurrency": c["concurrency"], "requests": c["requests"],
                          "throughput_rps": c["throughput_rps"], "p50_ms": c.get("p50_ms", ""), "p95_ms": c.get("p95_ms", ""),

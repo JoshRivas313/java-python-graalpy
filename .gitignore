@@ -25,3 +25,6 @@ Thumbs.db
 # Benchmark scratch
 05-benchmarks/**/.venv/
 05-benchmarks/**/node_modules/
+
+# Generated on demand (python 06-datasets/generate_datasets.py --oversized)
+06-datasets/sales-oversized.csv

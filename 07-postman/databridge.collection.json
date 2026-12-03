@@ -1,0 +1,714 @@
+{
+  "info": {
+    "_postman_id": "00000000-0000-0000-0000-00da7ab41d6e",
+    "name": "DataBridge API",
+    "description": "Set Postman's working directory to the repository root so 06-datasets/... paths resolve.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Runtime info",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const r = pm.response.json();",
+              "pm.test(\"Real embedded GraalPy\", () => {",
+              "  pm.expect(r.implementation).to.eql(\"graalpy\");",
+              "  pm.expect(r.embedded).to.eql(true);",
+              "  pm.expect(r.javaPid).to.eql(r.pythonPid);",
+              "  pm.expect(r.pandasVersion).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "pm.test(\"Cache-Control is no-store\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/runtime",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "runtime"
+          ]
+        },
+        "description": "Values come from the live interpreter. 503 with Retry-After while the runtime is still starting."
+      }
+    },
+    {
+      "name": "Analyze valid CSV",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const b = pm.response.json();",
+              "pm.test(\"All rows valid\", () => { pm.expect(b.summary.originalRows).to.eql(10); pm.expect(b.summary.validRows).to.eql(10); pm.expect(b.quality.duplicateRows).to.eql(0); });",
+              "pm.test(\"No NaN or Infinity\", () => { pm.expect(pm.response.text()).to.not.match(/NaN|Infinity/); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/csv-analyses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "csv-analyses"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "06-datasets/sales-valid.csv",
+              "contentType": "text/csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Analyze dirty CSV",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+              "const b = pm.response.json();",
+              "pm.test(\"Expected numbers for sales-dirty.csv\", () => {",
+              "  pm.expect(b.fileName).to.eql(\"sales-dirty.csv\");",
+              "  pm.expect(b.summary).to.eql({ originalRows: 6, validRows: 3, removedRows: 3 });",
+              "  pm.expect(b.quality).to.eql({ duplicateRows: 1, invalidRows: 2 });",
+              "  pm.expect(b.analytics).to.eql({ totalSales: 5325.0, averageSale: 1775.0, topProduct: \"Laptop\" });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/csv-analyses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "csv-analyses"
+          ]
+        },
+        "description": "Starter exercise 6: all tests must be green when TODO 1-5 are done.",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "06-datasets/sales-dirty.csv",
+              "contentType": "text/csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Download cleaned CSV",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"text/csv attachment with a server-chosen name\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"text/csv\");",
+              "  pm.expect(pm.response.headers.get(\"Content-Disposition\")).to.eql('attachment; filename=\"sales-cleaned.csv\"');",
+              "});",
+              "pm.test(\"Cleaned content\", () => pm.expect(pm.response.text()).to.eql(\"product,quantity,price,amount\\nLaptop,2,2500,5000\\nMouse,5,50,250\\nUSB,3,25,75\\n\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/csv"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/csv-cleanups",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "csv-cleanups"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "06-datasets/sales-dirty.csv",
+              "contentType": "text/csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Large valid file (100k rows)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const b = pm.response.json();",
+              "pm.test(\"Rows counted\", () => { pm.expect(b.summary.originalRows).to.eql(102953); pm.expect(b.summary.validRows).to.be.above(0); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/csv-analyses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "csv-analyses"
+          ]
+        },
+        "description": "Within the 10 MiB limit; may take a while without an optimizing JVM.",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "06-datasets/sales-100k.csv",
+              "contentType": "text/csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Empty file",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Content-Type is application/problem+json\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\"));",
+              "const p = pm.response.json();",
+              "pm.test(\"ProblemDetail fields\", () => {",
+              "  pm.expect(p.status).to.eql(400);",
+              "  pm.expect(p.code).to.eql(\"EMPTY_FILE\");",
+              "  pm.expect(p.title).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(p.instance).to.be.a(\"string\");",
+              "});",
+              "pm.test(\"No internal details leak\", () => {",
+              "  const raw = pm.response.text();",
+              "  [\"Traceback\", \"csv_processor\", \"python-env\", \"com.databridge\", \".py\"].forEach(s => pm.expect(raw).to.not.include(s));",
+              "});",
+              "pm.test(\"Has X-Request-ID\", () => pm.expect(pm.response.headers.get(\"X-Request-ID\")).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/csv-analyses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "csv-analyses"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "06-datasets/sales-empty.csv",
+              "contentType": "text/csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Wrong structure",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Content-Type is application/problem+json\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\"));",
+              "const p = pm.response.json();",
+              "pm.test(\"ProblemDetail fields\", () => {",
+              "  pm.expect(p.status).to.eql(400);",
+              "  pm.expect(p.code).to.eql(\"INVALID_CSV_STRUCTURE\");",
+              "  pm.expect(p.title).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(p.instance).to.be.a(\"string\");",
+              "});",
+              "pm.test(\"No internal details leak\", () => {",
+              "  const raw = pm.response.text();",
+              "  [\"Traceback\", \"csv_processor\", \"python-env\", \"com.databridge\", \".py\"].forEach(s => pm.expect(raw).to.not.include(s));",
+              "});",
+              "pm.test(\"Has X-Request-ID\", () => pm.expect(pm.response.headers.get(\"X-Request-ID\")).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/csv-analyses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "csv-analyses"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "06-datasets/sales-invalid.csv",
+              "contentType": "text/csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Missing file part",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Content-Type is application/problem+json\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\"));",
+              "const p = pm.response.json();",
+              "pm.test(\"ProblemDetail fields\", () => {",
+              "  pm.expect(p.status).to.eql(400);",
+              "  pm.expect(p.code).to.eql(\"MISSING_FILE_PART\");",
+              "  pm.expect(p.title).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(p.instance).to.be.a(\"string\");",
+              "});",
+              "pm.test(\"No internal details leak\", () => {",
+              "  const raw = pm.response.text();",
+              "  [\"Traceback\", \"csv_processor\", \"python-env\", \"com.databridge\", \".py\"].forEach(s => pm.expect(raw).to.not.include(s));",
+              "});",
+              "pm.test(\"Has X-Request-ID\", () => pm.expect(pm.response.headers.get(\"X-Request-ID\")).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/csv-analyses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "csv-analyses"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "other",
+              "type": "text",
+              "value": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Invalid file part type (image/png)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 415\", () => pm.response.to.have.status(415));",
+              "pm.test(\"Content-Type is application/problem+json\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\"));",
+              "const p = pm.response.json();",
+              "pm.test(\"ProblemDetail fields\", () => {",
+              "  pm.expect(p.status).to.eql(415);",
+              "  pm.expect(p.code).to.eql(\"UNSUPPORTED_MEDIA_TYPE\");",
+              "  pm.expect(p.title).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(p.instance).to.be.a(\"string\");",
+              "});",
+              "pm.test(\"No internal details leak\", () => {",
+              "  const raw = pm.response.text();",
+              "  [\"Traceback\", \"csv_processor\", \"python-env\", \"com.databridge\", \".py\"].forEach(s => pm.expect(raw).to.not.include(s));",
+              "});",
+              "pm.test(\"Has X-Request-ID\", () => pm.expect(pm.response.headers.get(\"X-Request-ID\")).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/csv-analyses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "csv-analyses"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "06-datasets/sales-valid.csv",
+              "contentType": "image/png"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Request is not multipart",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 415\", () => pm.response.to.have.status(415));",
+              "pm.test(\"Content-Type is application/problem+json\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\"));",
+              "const p = pm.response.json();",
+              "pm.test(\"ProblemDetail fields\", () => {",
+              "  pm.expect(p.status).to.eql(415);",
+              "  pm.expect(p.code).to.eql(\"UNSUPPORTED_MEDIA_TYPE\");",
+              "  pm.expect(p.title).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(p.instance).to.be.a(\"string\");",
+              "});",
+              "pm.test(\"No internal details leak\", () => {",
+              "  const raw = pm.response.text();",
+              "  [\"Traceback\", \"csv_processor\", \"python-env\", \"com.databridge\", \".py\"].forEach(s => pm.expect(raw).to.not.include(s));",
+              "});",
+              "pm.test(\"Has X-Request-ID\", () => pm.expect(pm.response.headers.get(\"X-Request-ID\")).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/csv-analyses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "csv-analyses"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Representation not acceptable",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 406\", () => pm.response.to.have.status(406));",
+              "pm.test(\"Content-Type is application/problem+json\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\"));",
+              "const p = pm.response.json();",
+              "pm.test(\"ProblemDetail fields\", () => {",
+              "  pm.expect(p.status).to.eql(406);",
+              "  pm.expect(p.code).to.eql(\"NOT_ACCEPTABLE\");",
+              "  pm.expect(p.title).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(p.instance).to.be.a(\"string\");",
+              "});",
+              "pm.test(\"No internal details leak\", () => {",
+              "  const raw = pm.response.text();",
+              "  [\"Traceback\", \"csv_processor\", \"python-env\", \"com.databridge\", \".py\"].forEach(s => pm.expect(raw).to.not.include(s));",
+              "});",
+              "pm.test(\"Has X-Request-ID\", () => pm.expect(pm.response.headers.get(\"X-Request-ID\")).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/csv-analyses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "csv-analyses"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "06-datasets/sales-valid.csv",
+              "contentType": "text/csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "File over 10 MiB",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 413\", () => pm.response.to.have.status(413));",
+              "pm.test(\"Content-Type is application/problem+json\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\"));",
+              "const p = pm.response.json();",
+              "pm.test(\"ProblemDetail fields\", () => {",
+              "  pm.expect(p.status).to.eql(413);",
+              "  pm.expect(p.code).to.eql(\"FILE_TOO_LARGE\");",
+              "  pm.expect(p.title).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(p.instance).to.be.a(\"string\");",
+              "});",
+              "pm.test(\"No internal details leak\", () => {",
+              "  const raw = pm.response.text();",
+              "  [\"Traceback\", \"csv_processor\", \"python-env\", \"com.databridge\", \".py\"].forEach(s => pm.expect(raw).to.not.include(s));",
+              "});",
+              "pm.test(\"Has X-Request-ID\", () => pm.expect(pm.response.headers.get(\"X-Request-ID\")).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/csv-analyses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "csv-analyses"
+          ]
+        },
+        "description": "Generate the file first: python 06-datasets/generate_datasets.py --oversized",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "06-datasets/sales-oversized.csv",
+              "contentType": "text/csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Method not allowed (GET)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 405\", () => pm.response.to.have.status(405));",
+              "pm.test(\"Content-Type is application/problem+json\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/problem+json\"));",
+              "const p = pm.response.json();",
+              "pm.test(\"ProblemDetail fields\", () => {",
+              "  pm.expect(p.status).to.eql(405);",
+              "  pm.expect(p.code).to.eql(\"METHOD_NOT_ALLOWED\");",
+              "  pm.expect(p.title).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(p.instance).to.be.a(\"string\");",
+              "});",
+              "pm.test(\"No internal details leak\", () => {",
+              "  const raw = pm.response.text();",
+              "  [\"Traceback\", \"csv_processor\", \"python-env\", \"com.databridge\", \".py\"].forEach(s => pm.expect(raw).to.not.include(s));",
+              "});",
+              "pm.test(\"Has X-Request-ID\", () => pm.expect(pm.response.headers.get(\"X-Request-ID\")).to.be.a(\"string\").and.not.empty);",
+              "",
+              "pm.test(\"Allow header lists POST\", () => pm.expect(pm.response.headers.get(\"Allow\")).to.include(\"POST\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/csv-analyses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "csv-analyses"
+          ]
+        },
+        "description": ""
+      }
+    }
+  ]
+}

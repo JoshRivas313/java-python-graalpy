@@ -1,9 +1,11 @@
 """Generate synthetic sales datasets with a fixed seed (stdlib only).
 
-Usage: python generate_datasets.py
+Usage: python generate_datasets.py [--oversized]
 Files are written next to this script. Data is fully synthetic.
+--oversized also writes sales-oversized.csv (~11 MiB, git-ignored) to test the 10 MiB upload limit.
 """
 import random
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -51,6 +53,8 @@ def main():
     write("sales-negative.csv", HEADER + "Laptop,-2,2500\nMouse,5,-50\nUSB,3,25\n")
     for label, n in (("1k", 1_000), ("10k", 10_000), ("100k", 100_000)):
         write(f"sales-{label}.csv", dirty_dataset(n, SEED + n))
+    if "--oversized" in sys.argv:
+        write("sales-oversized.csv", dirty_dataset(900_000, SEED))
 
 
 if __name__ == "__main__":

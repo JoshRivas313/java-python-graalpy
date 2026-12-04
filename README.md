@@ -12,7 +12,7 @@ Common thread: sales CSV processing. Each folder runs on its own (there is no pa
 | `04-databridge-api/starter/` | Same app with 5 TODOs for participants | same |
 | `05-benchmarks/` | Four scenarios compared (see its status below) | — |
 | `06-datasets/` | Synthetic CSVs, fixed seed (`generate_datasets.py`) | Python |
-| `07-postman/` | Collection + environment for DataBridge | Postman or Newman |
+| `07-postman/` | Collection + environment for DataBridge | Postman or Newman (see its README) |
 
 ## Versions checked on this machine (Windows 11 x64)
 

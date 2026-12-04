@@ -44,3 +44,4 @@ databridge:
     queue-wait: 10s
     request-timeout: 120s
     retry-after-seconds: 5
+    isolate: false          # true = polyglot isolate (optimizing runtime); build with -Pisolate

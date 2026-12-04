@@ -53,6 +53,16 @@ Errors are `application/problem+json` with a stable `code`
 38 tests, no mocks for interoperability: validation, HTTP contract, ProblemDetail, limits, OpenAPI,
 concurrency and shutdown.
 
+## Optional: polyglot isolate
+
+```powershell
+.\mvnw.cmd -Pisolate -DskipTests package          # adds python-isolate (~99 MB)
+java ... -jar target\databridge-api-1.0.0.jar --databridge.runtime.isolate=true
+```
+
+Runs Python as a native image in an isolate (the optimizing runtime on a stock JDK). All 38 tests pass in this mode, but on our
+benchmark it was slower than the default for the pandas workload (`05-benchmarks/results`). Default is `false`.
+
 ## Known limits
 
 - One Python context, one worker thread: requests are serialised. A second context in the same JVM cannot load

@@ -64,6 +64,21 @@
     </dependency>
   </dependencies>
 
+  <profiles>
+    <!-- mvnw -Pisolate ... : adds the Python polyglot isolate (~99 MB) so databridge.runtime.isolate=true works -->
+    <profile>
+      <id>isolate</id>
+      <dependencies>
+        <dependency>
+          <groupId>org.graalvm.polyglot</groupId>
+          <artifactId>python-isolate-windows-amd64-community</artifactId>
+          <version>${graalpy.version}</version>
+          <type>pom</type>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+
   <build>
     <plugins>
       <!-- Installs the Python packages into the virtual file system packed in the jar -->

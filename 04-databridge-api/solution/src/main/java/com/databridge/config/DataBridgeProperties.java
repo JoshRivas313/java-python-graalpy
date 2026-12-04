@@ -15,7 +15,9 @@ public record DataBridgeProperties(java.nio.file.Path pythonEnv, Csv csv, Runtim
      * @param queueWait         max time a request may wait in the queue before a 503
      * @param requestTimeout    max total time (wait + processing) a caller waits
      * @param retryAfterSeconds value of the Retry-After header on 503 responses
+     * @param isolate           run GraalPy in a polyglot isolate (needs the "isolate" Maven profile)
      */
-    public record Runtime(int queueCapacity, Duration queueWait, Duration requestTimeout, int retryAfterSeconds) {
+    public record Runtime(int queueCapacity, Duration queueWait, Duration requestTimeout, int retryAfterSeconds,
+            boolean isolate) {
     }
 }

@@ -65,16 +65,21 @@ public class GraalPyExecutor implements AutoCloseable {
     private void initialize() {
         long start = System.nanoTime();
         try {
-            context = GraalPyResources.contextBuilder(pythonEnv)
-                    .option("python.WarnExperimentalFeatures", "false")
-                    .build();
+            Context.Builder builder = GraalPyResources.contextBuilder(pythonEnv)
+                    .option("python.WarnExperimentalFeatures", "false");
+            if (limits.isolate()) {
+                // Optimizing runtime on a stock JDK: Python runs as a native image inside an isolate.
+                // Only Java Strings cross the boundary, so method scoping is not needed.
+                builder.option("engine.SpawnIsolate", "python").option("engine.WarnMethodScoping", "false");
+            }
+            context = builder.build();
             for (String name : MODULES) {
                 context.eval("python", "import " + name);
                 modules.put(name, context.getBindings("python").getMember(name));
             }
             initMillis = (System.nanoTime() - start) / 1_000_000;
             state = State.READY;
-            log.info("GraalPy runtime ready; initialization took {} ms (not request time)", initMillis);
+            log.info("GraalPy runtime ready (isolate={}); initialization took {} ms (not request time)", limits.isolate(), initMillis);
         } catch (RuntimeException e) {
             state = State.FAILED;
             log.error("GraalPy runtime failed to initialize: {}", e.toString());

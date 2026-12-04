@@ -51,7 +51,7 @@ def dirty_dataset(n, seed):
 
 def main():
     write("sales-valid.csv", HEADER + "".join(
-        f"{p},{q},{pr}\n" for p, q, pr in clean_rows(random.Random(SEED), 10)))
+        f"{p},{q},{pr}\n" for p, q, pr in clean_rows(random.Random(SEED), 10, vary_price=True)))
     write("sales-dirty.csv", HEADER + "Laptop,2,2500\nMouse,5,50\nMouse,5,50\n"
           "Teclado,,120\nMonitor,abc,800\nUSB,3,25\n")
     write("sales-empty.csv", "")

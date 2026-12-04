@@ -39,3 +39,4 @@ Thumbs.db
 05-benchmarks/graalpy-standalone/site-packages/
 05-benchmarks/jdk25/
 05-benchmarks/graalvm-ce25/
+07-postman/.newman/

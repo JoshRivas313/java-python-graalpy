@@ -29,3 +29,9 @@ D: Spring Boot + GraalPy (embedded) [JDK 25],HTTP request,sales-10k,first reques
 D: Spring Boot + GraalPy (embedded) [JDK 25],HTTP request,sales-10k,later requests,20,1260.1,1483.4,1043.7,1648.2,0
 D: Spring Boot + GraalPy (embedded) [JDK 25],HTTP request,sales-100k,first request,1,9971.8,9971.8,9971.8,9971.8,0
 D: Spring Boot + GraalPy (embedded) [JDK 25],HTTP request,sales-100k,later requests,3,9724.7,9764.6,7525.2,9764.6,0
+D: Spring Boot + GraalPy (embedded) [ISOLATE],HTTP request,sales-1k,first request,1,2669.0,2669.0,2669.0,2669.0,0
+D: Spring Boot + GraalPy (embedded) [ISOLATE],HTTP request,sales-1k,later requests,20,647.2,919.6,440.4,1883.4,0
+D: Spring Boot + GraalPy (embedded) [ISOLATE],HTTP request,sales-10k,first request,1,3421.9,3421.9,3421.9,3421.9,0
+D: Spring Boot + GraalPy (embedded) [ISOLATE],HTTP request,sales-10k,later requests,20,3511.3,4338.7,2522.7,4391.3,0
+D: Spring Boot + GraalPy (embedded) [ISOLATE],HTTP request,sales-100k,first request,1,27821.0,27821.0,27821.0,27821.0,0
+D: Spring Boot + GraalPy (embedded) [ISOLATE],HTTP request,sales-100k,later requests,3,25741.1,28144.9,25150.4,28144.9,0

@@ -42,5 +42,8 @@ Raw measurements: `results/raw/`. Close other heavy applications first; each sce
   GraalPy as *polyglot isolate only*; the plain embedding still uses the interpreter-only fallback (the engine warns about it with
   `-XX:+EnableJVMCI` too). GraalVM CE 25.0.2 was downloaded and tried: its compiler (25.0.2) is rejected by GraalPy 25.3.4.1 ("Version check failed"), and
   forcing it fails with `UnsatisfiedLinkError`, so there is **no** optimized-runtime measurement (see `blocked` in `results/summary.json`).
-  Oracle GraalVM 25 and polyglot isolates were not tried, so no claim is made about them.
+  **Polyglot isolate** (`python-isolate-windows-amd64-community`, 99 MB, DataBridge built with `-Pisolate` and
+  `--databridge.runtime.isolate=true`, run with `BENCH_D_JAR`/`BENCH_D_ARGS`/`BENCH_TAG=isolate`) does work with pandas and compiles
+  pure-Python loops (a 6M-iteration loop went from ~11.9 s to a few ms once warm), but DataBridge's pandas workload was *slower*
+  in the isolate in our run (see `latency.csv`). We did not investigate why. Oracle GraalVM 25 was not tried.
 - No confidence intervals, no repeated sessions: treat differences smaller than about 2x as noise.

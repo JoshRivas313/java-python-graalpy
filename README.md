@@ -21,7 +21,7 @@ Common thread: sales CSV processing. Each folder runs on its own (there is no pa
 - Spring Boot 3.5.16, springdoc 2.8.17, JDK 21 target (run with Oracle JDK 22), Maven 3.9.11 (wrapper).
 - Embedded GraalPy 25.3 runs interpreter-only on Oracle JDK 22 and on Temurin 25 (checked); the optimizing runtime needs
   GraalVM 25 or polyglot isolates per the official docs. GraalVM CE 25.0.2 was tried and is rejected by GraalPy 25.3.4.1
-  (version check), so the optimized runtime was not measured.
+  (version check). A polyglot isolate does run pandas, but was slower in our DataBridge benchmark (see `05-benchmarks`).
 
 ## Quick start
 

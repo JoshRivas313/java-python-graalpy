@@ -21,6 +21,10 @@
         "D@JDK25": {
           "validRows": 971,
           "totalSales": 4682046.16
+        },
+        "D@ISOLATE": {
+          "validRows": 971,
+          "totalSales": 4682046.16
         }
       },
       "all_equal": true
@@ -46,6 +50,10 @@
         "D@JDK25": {
           "validRows": 9631,
           "totalSales": 47983765.89
+        },
+        "D@ISOLATE": {
+          "validRows": 9631,
+          "totalSales": 47983765.89
         }
       },
       "all_equal": true
@@ -69,6 +77,10 @@
           "totalSales": 479436311.73
         },
         "D@JDK25": {
+          "validRows": 91241,
+          "totalSales": 479436311.73
+        },
+        "D@ISOLATE": {
           "validRows": 91241,
           "totalSales": 479436311.73
         }

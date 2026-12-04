@@ -9,3 +9,5 @@ C: Spring Boot + FastAPI (HTTP between services),fastapi (python),after load,100
 C: Spring Boot + FastAPI (HTTP between services),gateway (java),after load,263.2,289.0
 D: Spring Boot + GraalPy (embedded) [JDK 25],databridge (java),idle after ready,947.5,947.5
 D: Spring Boot + GraalPy (embedded) [JDK 25],databridge (java),after load,2034.4,2043.6
+D: Spring Boot + GraalPy (embedded) [ISOLATE],databridge (java),idle after ready,1344.6,1347.4
+D: Spring Boot + GraalPy (embedded) [ISOLATE],databridge (java),after load,1986.7,2051.6

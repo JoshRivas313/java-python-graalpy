@@ -607,5 +607,204 @@
     "startup_ms": {
       "databridge process start to health UP": 66863
     }
+  },
+  "Disolate": {
+    "label": "D: Spring Boot + GraalPy (embedded) [ISOLATE]",
+    "latency": [
+      {
+        "dataset": "sales-1k",
+        "first": {
+          "requests": 1,
+          "concurrency": 1,
+          "errors": 0,
+          "statuses": {
+            "200": 1
+          },
+          "throughput_rps": 0.37,
+          "p50_ms": 2669.0,
+          "p95_ms": 2669.0,
+          "min_ms": 2669.0,
+          "max_ms": 2669.0
+        },
+        "repeat": {
+          "requests": 20,
+          "concurrency": 1,
+          "errors": 0,
+          "statuses": {
+            "200": 20
+          },
+          "throughput_rps": 1.43,
+          "p50_ms": 647.2,
+          "p95_ms": 919.6,
+          "min_ms": 440.4,
+          "max_ms": 1883.4
+        },
+        "result": {
+          "summary": {
+            "originalRows": 1028,
+            "validRows": 971,
+            "removedRows": 57
+          },
+          "quality": {
+            "duplicateRows": 29,
+            "invalidRows": 28
+          },
+          "analytics": {
+            "totalSales": 4682046.16,
+            "averageSale": 4821.88,
+            "topProduct": "Laptop"
+          }
+        }
+      },
+      {
+        "dataset": "sales-10k",
+        "first": {
+          "requests": 1,
+          "concurrency": 1,
+          "errors": 0,
+          "statuses": {
+            "200": 1
+          },
+          "throughput_rps": 0.29,
+          "p50_ms": 3421.9,
+          "p95_ms": 3421.9,
+          "min_ms": 3421.9,
+          "max_ms": 3421.9
+        },
+        "repeat": {
+          "requests": 20,
+          "concurrency": 1,
+          "errors": 0,
+          "statuses": {
+            "200": 20
+          },
+          "throughput_rps": 0.29,
+          "p50_ms": 3511.3,
+          "p95_ms": 4338.7,
+          "min_ms": 2522.7,
+          "max_ms": 4391.3
+        },
+        "result": {
+          "summary": {
+            "originalRows": 10313,
+            "validRows": 9631,
+            "removedRows": 682
+          },
+          "quality": {
+            "duplicateRows": 388,
+            "invalidRows": 294
+          },
+          "analytics": {
+            "totalSales": 47983765.89,
+            "averageSale": 4982.22,
+            "topProduct": "Laptop"
+          }
+        }
+      },
+      {
+        "dataset": "sales-100k",
+        "first": {
+          "requests": 1,
+          "concurrency": 1,
+          "errors": 0,
+          "statuses": {
+            "200": 1
+          },
+          "throughput_rps": 0.04,
+          "p50_ms": 27821.0,
+          "p95_ms": 27821.0,
+          "min_ms": 27821.0,
+          "max_ms": 27821.0
+        },
+        "repeat": {
+          "requests": 3,
+          "concurrency": 1,
+          "errors": 0,
+          "statuses": {
+            "200": 3
+          },
+          "throughput_rps": 0.04,
+          "p50_ms": 25741.1,
+          "p95_ms": 28144.9,
+          "min_ms": 25150.4,
+          "max_ms": 28144.9
+        },
+        "result": {
+          "summary": {
+            "originalRows": 102990,
+            "validRows": 91241,
+            "removedRows": 11749
+          },
+          "quality": {
+            "duplicateRows": 8795,
+            "invalidRows": 2954
+          },
+          "analytics": {
+            "totalSales": 479436311.73,
+            "averageSale": 5254.61,
+            "topProduct": "Laptop"
+          }
+        }
+      }
+    ],
+    "concurrency": [
+      {
+        "requests": 40,
+        "concurrency": 1,
+        "errors": 0,
+        "statuses": {
+          "200": 40
+        },
+        "throughput_rps": 1.33,
+        "p50_ms": 533.4,
+        "p95_ms": 2475.0,
+        "min_ms": 376.5,
+        "max_ms": 2756.1
+      },
+      {
+        "requests": 40,
+        "concurrency": 4,
+        "errors": 0,
+        "statuses": {
+          "200": 40
+        },
+        "throughput_rps": 1.32,
+        "p50_ms": 3526.7,
+        "p95_ms": 4494.7,
+        "min_ms": 417.9,
+        "max_ms": 4670.2
+      },
+      {
+        "requests": 40,
+        "concurrency": 8,
+        "errors": 35,
+        "statuses": {
+          "503": 35,
+          "200": 5
+        },
+        "throughput_rps": 9.27,
+        "p50_ms": 3384.4,
+        "p95_ms": 4312.8,
+        "min_ms": 633.6,
+        "max_ms": 4312.8
+      }
+    ],
+    "memory": [
+      {
+        "process": "databridge (java)",
+        "state": "idle after ready",
+        "rss_mb": 1344.6,
+        "peak_wset_mb": 1347.4
+      },
+      {
+        "process": "databridge (java)",
+        "state": "after load",
+        "rss_mb": 1986.7,
+        "peak_wset_mb": 2051.6
+      }
+    ],
+    "startup_ms": {
+      "databridge process start to health UP": 59371
+    }
   }
 }

@@ -36,6 +36,8 @@ GRAAL_SITE = BENCH / "graalpy-standalone" / "site-packages"
 FASTAPI_PY = BENCH / "fastapi" / ".venv" / "Scripts" / "python.exe"
 DATABRIDGE_JAR = ROOT / "04-databridge-api" / "solution" / "target" / "databridge-api-1.0.0.jar"
 PYTHON_ENV = ROOT / "04-databridge-api" / "solution" / "python-env"
+D_JAR = Path(os.environ.get("BENCH_D_JAR", DATABRIDGE_JAR))
+D_ARGS = os.environ.get("BENCH_D_ARGS", "").split()  # e.g. --databridge.runtime.isolate=true
 GATEWAY_JAR = BENCH / "spring-fastapi" / "target" / "spring-fastapi-gateway-1.0.0.jar"
 SCRATCH = BENCH / ".run"
 JAVA = os.environ.get("BENCH_JAVA", "java")  # set BENCH_JAVA (and BENCH_TAG=jdk25) to repeat C and D on another JDK
@@ -208,10 +210,10 @@ def cmd_http(which):
 def run_d():
     if not port_free(8091):
         return {"label": "D", "blocked": "port 8091 busy"}
-    if not DATABRIDGE_JAR.exists():
+    if not D_JAR.exists():
         return {"label": "D", "blocked": "DataBridge jar not built"}
     t0 = time.perf_counter()
-    proc = start(JVM + ["-jar", str(DATABRIDGE_JAR), f"--databridge.python-env={PYTHON_ENV}"], "databridge.log")
+    proc = start(JVM + ["-jar", str(D_JAR), f"--databridge.python-env={PYTHON_ENV}"] + D_ARGS, "databridge.log")
     try:
         ready = wait_health("http://127.0.0.1:8091/actuator/health", proc)
         if ready is None:
@@ -298,7 +300,9 @@ def stats(ms):
 
 
 def scen_id(label):
-    return label.split(":")[0] + ("@JDK25" if "JDK 25" in label else "")
+    import re
+    m = re.search(r"\[(.*)\]", label)
+    return label.split(":")[0] + ("@" + m.group(1).replace(" ", "") if m else "")
 
 
 def cmd_finalize():

@@ -7,7 +7,7 @@ public class HelloPython {
     public static void main(String[] args) {
         // try-with-resources closes the Context (and frees the Python runtime)
         try (Context context = Context.create("python")) {
-            context.eval("python", "print('Hello from Python, running inside the JVM!')");
+            context.eval("python", "print('HOLA PYTHON FOREVER , ESTO ES UN JVM')");
         }
     }
 }

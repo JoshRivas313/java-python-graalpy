@@ -17,7 +17,7 @@ class InteropTest {
     @BeforeEach
     void setUp() throws IOException {
         context = Context.create("python");
-        context.eval("python", FunctionExample.readResource("/python/sales.py"));
+        context.eval("python", FunctionExampleSolution.readResource("/python/sales.py"));
     }
 
     @AfterEach

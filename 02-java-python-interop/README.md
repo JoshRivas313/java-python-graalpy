@@ -8,12 +8,13 @@ Requirements: JDK 21+ (tested with Oracle JDK 22). Maven Wrapper included.
 .\mvnw.cmd -q compile exec:java "-Dexec.mainClass=com.workshop.interop.HelloPython"
 ```
 
-Replace `HelloPython` with: `EvalExample`, `BindingsExample`, `FunctionExample`,
-`SourceExample`, `TypesExample`, `ExceptionExample`, `ProcessIdExample`.
+Replace `HelloPython` with: `EvalExample`, `CalculateTotalExample`, `FunctionExample` (plantilla), `FunctionExampleSolution`,
+`TypesExample`, `ExceptionExample`, `ProcessIdExample`.
 
 Tests: `.\mvnw.cmd test`
 
-Python code lives in `src/main/resources/python/sales.py` (classpath resource).
+The examples write their Python code as text inside Java (`context.eval`), with no
+external file. `src/main/resources/python/sales.py` is kept only for the tests.
 
 Notes
 - GraalPy 25.3.4.1 on a JDK other than 25 runs without the optimizing compiler

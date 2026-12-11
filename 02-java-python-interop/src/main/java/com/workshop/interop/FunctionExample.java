@@ -1,32 +1,38 @@
 package com.workshop.interop;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import org.graalvm.polyglot.Context;
 import org.graalvm.polyglot.Value;
 
-/** Load a Python function, keep a reference, call it with execute(). */
+/**
+ * PLANTILLA del laboratorio: completa los TODO.
+ * La solucion esta en FunctionExampleSolution.
+ *
+ * <p>Salida esperada cuando la completes:
+ * <pre>
+ * is executable? true
+ * calculate_total(2500, 2) = 5000
+ * apply_discount(5000, 10) = 4500.0
+ * </pre>
+ */
 public class FunctionExample {
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) {
         try (Context context = Context.create("python")) {
-            context.eval("python", readResource("/python/sales.py"));
 
-            Value calculateTotal = context.getBindings("python").getMember("calculate_total");
-            System.out.println("is executable? " + calculateTotal.canExecute());
+            // TODO 1: con context.eval("python", """ ... """) escribe dos funciones en Python:
+            //   calculate_total(price, quantity)  -> price * quantity
+            //   apply_discount(total, percent)    -> round(total * (1 - percent / 100), 2)
 
-            Value result = calculateTotal.execute(2500, 2);
-            System.out.println("calculate_total(2500, 2) = " + result.asInt());
 
-            Value discounted = context.getBindings("python")
-                    .getMember("apply_discount").execute(5000, 10);
-            System.out.println("apply_discount(5000, 10) = " + discounted.asDouble());
-        }
-    }
+            // TODO 2: pide calculate_total con context.getBindings("python").getMember(...)
+            //         e imprime canExecute().
 
-    static String readResource(String path) throws IOException {
-        try (InputStream in = FunctionExample.class.getResourceAsStream(path)) {
-            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+
+            // TODO 3: llamala con execute(2500, 2) y lee el resultado con asInt().
+
+
+            // TODO 4 (RETO): llama apply_discount con execute(5000, 10)
+            //         y lee el resultado con asDouble(). El descuento es 10, no 0.10.
+
         }
     }
 }

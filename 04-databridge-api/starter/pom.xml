@@ -66,6 +66,25 @@
 
   <build>
     <plugins>
+      <!-- numpy and pandas use native code: GraalPy can only load it on JDK 22 or newer -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>require-jdk-22</id>
+            <goals><goal>enforce</goal></goals>
+            <configuration>
+              <rules>
+                <requireJavaVersion>
+                  <version>[22,)</version>
+                  <message>DataBridge necesita JDK 22 o superior: pandas no carga en versiones anteriores.</message>
+                </requireJavaVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       <!-- Installs the Python packages into the virtual file system packed in the jar -->
       <plugin>
         <groupId>org.graalvm.python</groupId>

@@ -2,17 +2,20 @@
 
 Illustrative workshop rules, not accounting rules:
   * duplicate  = row identical in product, quantity and price (after trimming); first one is kept
-  * invalid    = empty product, quantity not an integer >= 1, price not a finite number >= 0
+  * invalid    = empty product, quantity not an integer between 1 and MAX_QUANTITY,
+                 price not a number between 0 and MAX_PRICE
   * invalid rows are counted AFTER duplicates are removed
 """
 import io
 import warnings
 
-import numpy as np
 import pandas as pd
 
 REQUIRED_COLUMNS = ["product", "quantity", "price"]
 MAX_FIELD_LENGTH = 256
+# Without an upper bound a huge value overflows: negative quantities or infinite totals.
+MAX_QUANTITY = 1_000_000
+MAX_PRICE = 1_000_000_000
 
 
 class InvalidCsvError(ValueError):
@@ -36,6 +39,9 @@ def _read(text):
     missing = [c for c in REQUIRED_COLUMNS if c not in df.columns]
     if missing:
         raise InvalidCsvError("Required columns are missing: " + ", ".join(missing))
+    repeated = [c for c in REQUIRED_COLUMNS if df.columns.tolist().count(c) > 1]
+    if repeated:
+        raise InvalidCsvError("Columns are repeated: " + ", ".join(repeated))
     df = df[REQUIRED_COLUMNS].apply(lambda col: col.str.strip())
     if df.apply(lambda col: col.str.len().max() if len(col) else 0).max() > MAX_FIELD_LENGTH:
         raise InvalidCsvError(f"A field is longer than {MAX_FIELD_LENGTH} characters")
@@ -55,8 +61,8 @@ def process(text):
     price = pd.to_numeric(df["price"], errors="coerce")
     valid = (
         (df["product"] != "")
-        & np.isfinite(quantity) & (quantity >= 1) & (quantity % 1 == 0)
-        & np.isfinite(price) & (price >= 0)
+        & quantity.between(1, MAX_QUANTITY) & (quantity % 1 == 0)
+        & price.between(0, MAX_PRICE)
     )
     invalid = int((~valid).sum())
 

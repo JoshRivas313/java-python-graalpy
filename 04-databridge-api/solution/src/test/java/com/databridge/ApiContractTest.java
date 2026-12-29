@@ -111,6 +111,15 @@ class ApiContractTest extends AbstractApiTest {
     }
 
     @Test
+    void hugeValuesAreInvalidRowsInsteadOfOverflowing() throws Exception {
+        byte[] csv = "product,quantity,price\nA,1e30,2\nB,10,1e308\nC,2,3\n".getBytes(StandardCharsets.UTF_8);
+        JsonNode b = json(upload(ANALYSES, "huge.csv", csv, "text/csv", null));
+        assertThat(b.at("/summary/validRows").asInt()).isEqualTo(1);
+        assertThat(b.at("/quality/invalidRows").asInt()).isEqualTo(2);
+        assertThat(b.at("/analytics/totalSales").asDouble()).isEqualTo(6.0);
+    }
+
+    @Test
     void headerOnlyFileIsAValidEmptyAnalysisWithoutNaN() throws Exception {
         ResponseEntity<String> r = upload(ANALYSES, "h.csv", "product,quantity,price\n".getBytes(StandardCharsets.UTF_8), "text/csv", null);
         assertThat(r.getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -149,6 +158,14 @@ class ApiContractTest extends AbstractApiTest {
         ResponseEntity<String> r = upload(ANALYSES, "i.csv", dataset("sales-invalid.csv"), "text/csv", null);
         assertProblem(r, HttpStatus.BAD_REQUEST, "INVALID_CSV_STRUCTURE");
         assertThat(json(r).get("detail").asText()).contains("Required columns are missing");
+    }
+
+    @Test
+    void repeatedColumnsAre400() throws Exception {
+        byte[] csv = "product,quantity,price,Price\nA,1,2,3\n".getBytes(StandardCharsets.UTF_8);
+        ResponseEntity<String> r = upload(ANALYSES, "d.csv", csv, "text/csv", null);
+        assertProblem(r, HttpStatus.BAD_REQUEST, "INVALID_CSV_STRUCTURE");
+        assertThat(json(r).get("detail").asText()).isEqualTo("Columns are repeated: price");
     }
 
     @Test

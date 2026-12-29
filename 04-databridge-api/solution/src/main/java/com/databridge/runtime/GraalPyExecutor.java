@@ -22,17 +22,17 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * The only class that touches GraalPy.
+ * La única clase que habla con GraalPy. Los servicios le piden trabajo con {@link #invoke}.
  *
- * Strategy: ONE dedicated worker thread owns ONE Context. Every call is a task for that
- * thread, so Python (and pandas' native extensions) never run concurrently or on a thread
- * that did not create the Context. A bounded queue protects the service: when it is full
- * or the wait is too long the caller gets a 503, not an unbounded backlog.
+ * <p>Un solo hilo es dueño de un solo Context, así que nunca hay dos llamadas a Python a la vez:
+ * pandas usa código nativo y no admite otra cosa. Las demás peticiones esperan en una cola con
+ * límite; si se llena o tardan demasiado, reciben un 503 en vez de acumularse.
  *
- * Value objects never leave this class: callers pass a converter that runs on the worker.
+ * <p>Los objetos {@link Value} no salen de aquí: se convierten a Java dentro del mismo hilo.
  */
 public class GraalPyExecutor implements AutoCloseable {
 
+    /** STARTING: cargando · READY: listo · FAILED: no arrancó · CLOSED: cerrado. */
     public enum State { STARTING, READY, FAILED, CLOSED }
 
     private static final Logger log = LoggerFactory.getLogger(GraalPyExecutor.class);
@@ -45,7 +45,7 @@ public class GraalPyExecutor implements AutoCloseable {
     private volatile State state = State.STARTING;
     private volatile long initMillis = -1;
 
-    // Touched only by the worker thread.
+    // Solo los toca el hilo "graalpy-worker".
     private Context context;
     private final Map<String, Value> modules = new HashMap<>();
 
@@ -61,15 +61,14 @@ public class GraalPyExecutor implements AutoCloseable {
         this.initialization = worker.submit(this::initialize);
     }
 
-    /** Runs on the worker: create the Context and import the Python modules once. */
+    /** Crea el Context e importa los módulos una sola vez. Tarda porque aquí se carga pandas. */
     private void initialize() {
         long start = System.nanoTime();
         try {
             Context.Builder builder = GraalPyResources.contextBuilder(pythonEnv)
                     .option("python.WarnExperimentalFeatures", "false");
             if (limits.isolate()) {
-                // Optimizing runtime on a stock JDK: Python runs as a native image inside an isolate.
-                // Only Java Strings cross the boundary, so method scoping is not needed.
+                // Python corre aparte, como imagen nativa. Solo cruzan textos de Java.
                 builder.option("engine.SpawnIsolate", "python").option("engine.WarnMethodScoping", "false");
             }
             context = builder.build();
@@ -94,7 +93,7 @@ public class GraalPyExecutor implements AutoCloseable {
         return initMillis;
     }
 
-    /** Test/ops helper: block until initialization has finished. */
+    /** Espera a que termine el arranque; lo usan las pruebas. */
     public State awaitInitialization(Duration timeout) throws InterruptedException, TimeoutException {
         try {
             initialization.get(timeout.toMillis(), TimeUnit.MILLISECONDS);
@@ -105,9 +104,11 @@ public class GraalPyExecutor implements AutoCloseable {
     }
 
     /**
-     * Calls module.function(args) on the worker and converts the result there.
-     * Python exceptions are returned to the caller as {@link PolyglotException}
-     * wrapped in {@link PythonExecutionException} unless {@code errorMapper} handles them.
+     * Llama a una función de Python y devuelve el resultado ya convertido a Java. Por ejemplo,
+     * {@code invoke("csv_analyzer", "analyze", convertidor, texto)} equivale a
+     * {@code csv_analyzer.analyze(texto)}.
+     *
+     * @param converter pasa el Value a un objeto Java; se ejecuta en el hilo de Python
      */
     public <T> T invoke(String module, String function, Function<Value, T> converter, Object... args) {
         switch (state) {
@@ -150,7 +151,7 @@ public class GraalPyExecutor implements AutoCloseable {
         } catch (ExecutionException e) {
             Throwable cause = e.getCause();
             if (cause instanceof RuntimeException runtime && !(cause instanceof PolyglotException)) {
-                throw runtime; // our own exceptions (busy, conversion errors) pass through
+                throw runtime; // las excepciones propias pasan tal cual
             }
             if (cause instanceof PolyglotException polyglot && polyglot.isGuestException()) {
                 throw new PythonExecutionException(polyglot.getMessage(), polyglot);

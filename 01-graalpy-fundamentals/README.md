@@ -1,40 +1,32 @@
-# 01 – GraalPy fundamentals
+# 1. Fundamentos
 
-Plain Python scripts, to run with CPython and (when installed) GraalPy. No Java here.
+[Volver al README](../README.md)
 
-## Run with CPython (isolated venv)
+Seis scripts de Python, sin Java. Sirven para ver que el mismo código funciona en Python normal y en GraalPy.
+
+| Script | Qué muestra |
+|---|---|
+| `01_hello.py` | El primer programa |
+| `02_runtime.py` | Qué Python está corriendo: `cpython` o `graalpy` |
+| `03_sales.py` | Calcular ventas |
+| `04_pandas_dataframe.py` | Una tabla con pandas |
+| `05_csv_processing.py` | Leer y limpiar un CSV |
+| `06_warmup.py` | Cómo cambia el tiempo al repetir |
+
+## Con Python normal
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1        # Linux y macOS: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python 01_hello.py
-python 02_runtime.py
-python 03_sales.py
-python 04_pandas_dataframe.py
-python 05_csv_processing.py
 python 06_warmup.py 10
 ```
 
-Linux/macOS: `source .venv/bin/activate`.
+## Con GraalPy
 
-## Run with GraalPy
-
-Install a GraalPy launcher from <https://github.com/oracle/graalpython/releases> (not installed by this repo), then:
+Descárgalo de [sus versiones oficiales](https://github.com/oracle/graalpython/releases) y crea el entorno con `graalpy -m venv .venv`. Antes de instalar pandas, define:
 
 ```bash
-graalpy --version
-graalpy -c "print(10 + 20)"
-graalpy 01_hello.py
-graalpy -m venv .venv
-python -m pip install -r requirements.txt   # inside the activated venv
-python -m pip list
-python -m pip show pandas
-python -m pip freeze
+export PIP_EXTRA_INDEX_URL=https://www.graalvm.org/python/wheels/
 ```
-
-pandas for GraalPy 25.3 comes from the GraalPy wheel index; set
-`PIP_EXTRA_INDEX_URL=https://www.graalvm.org/python/wheels/` before installing.
-Pandas/NumPy support in GraalPy is experimental.
-
-`02_runtime.py` prints `graalpy` or `cpython` as `sys.implementation.name`.

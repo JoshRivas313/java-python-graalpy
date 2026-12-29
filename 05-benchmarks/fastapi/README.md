@@ -1,7 +1,8 @@
-# Scenario C (Python side) – FastAPI + pandas
+# C: FastAPI con pandas
 
-`main.py` exposes `POST /analyses` (raw CSV body) and `GET /health`, and calls the same
-`csv_analyzer` as DataBridge (imported from the solution, not copied).
+[Volver a Mediciones](../README.md)
+
+Expone `POST /analyses` y `GET /health`. Usa el mismo `csv_analyzer` que DataBridge, sin copiarlo.
 
 ```powershell
 python -m venv .venv

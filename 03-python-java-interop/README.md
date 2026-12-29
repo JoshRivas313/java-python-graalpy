@@ -1,10 +1,8 @@
-# 03 – Python → Java interoperability
+# 3. Python llama a Java
 
-Python scripts that call Java. A tiny host (`ScriptRunner`) creates the GraalPy context and
-exposes **only** the classes in its allow-list (`ArrayList`, `HashMap`, `Collections`, `Math`,
-`StringBuilder`, `LocalDate`). No IO, process or native access is granted.
+[Volver al README](../README.md)
 
-Requirements: JDK 21+. Run from this folder:
+Tres scripts de Python que usan clases de Java. Necesitas Java 21 o superior.
 
 ```powershell
 .\mvnw.cmd -q compile exec:java "-Dexec.args=01_java_types.py"
@@ -12,4 +10,6 @@ Requirements: JDK 21+. Run from this folder:
 .\mvnw.cmd -q compile exec:java "-Dexec.args=03_java_methods.py"
 ```
 
-Try adding `java.io.File` to `ALLOWED` to see the difference (then revert it).
+`ScriptRunner` solo deja usar las clases de su lista `ALLOWED`: `ArrayList`, `HashMap`, `Collections`, `Math`, `StringBuilder` y `LocalDate`. No da acceso a archivos ni a otros programas.
+
+**Pruébalo:** añade `java.io.File` a la lista, repite el primer script y mira qué cambia. Después quítalo.

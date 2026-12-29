@@ -1,22 +1,26 @@
-# 02 – Java ↔ Python interoperability (no Spring)
+# 2. Java llama a Python
 
-Standalone Maven project. Each class has a `main`; run one at a time.
+[Volver al README](../README.md)
 
-Requirements: JDK 21+ (tested with Oracle JDK 22). Maven Wrapper included.
+Ejemplos cortos en Java, sin Spring. Necesitas Java 21 o superior.
 
 ```powershell
 .\mvnw.cmd -q compile exec:java "-Dexec.mainClass=com.workshop.interop.HelloPython"
 ```
 
-Replace `HelloPython` with: `EvalExample`, `CalculateTotalExample`, `FunctionExample` (plantilla), `FunctionExampleSolution`,
-`TypesExample`, `ExceptionExample`, `ProcessIdExample`.
+Cambia `HelloPython` por el que quieras probar:
 
-Tests: `.\mvnw.cmd test`
+| Clase | Qué muestra |
+|---|---|
+| `HelloPython` | Crear un `Context` y ejecutar Python |
+| `EvalExample` | Evaluar una expresión |
+| `CalculateTotalExample` | Llamar a una función |
+| `FunctionExample` | **Ejercicio** para completar |
+| `FunctionExampleSolution` | Su solución |
+| `TypesExample` | Pasar números, listas y diccionarios |
+| `ExceptionExample` | Atrapar un error de Python |
+| `ProcessIdExample` | Java y Python son el mismo proceso |
 
-The examples write their Python code as text inside Java (`context.eval`), with no
-external file. `src/main/resources/python/sales.py` is kept only for the tests.
+Pruebas: `.\mvnw.cmd test`
 
-Notes
-- GraalPy 25.3.4.1 on a JDK other than 25 runs without the optimizing compiler
-  (interpreter only). The warning is silenced in `.mvn/jvm.config` to reduce noise.
-- Observed: evaluating a top-level `None` with `eval` yields the module, not a null value; call a function that returns `None` instead.
+**Un detalle curioso:** evaluar `None` suelto con `eval` no devuelve un valor nulo, sino el módulo. Para recibir un nulo, llama a una función que devuelva `None`.

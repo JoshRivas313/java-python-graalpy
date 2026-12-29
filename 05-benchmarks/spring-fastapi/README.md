@@ -1,7 +1,8 @@
-# Scenario C (Java side) – Spring Boot gateway
+# C: Java que llama a FastAPI
 
-Receives the same multipart request as DataBridge on `:8102` and forwards the CSV over HTTP to FastAPI (`:8101`),
-reusing connections. It does no validation on purpose: it measures the extra network hop.
+[Volver a Mediciones](../README.md)
+
+Recibe el mismo formulario que DataBridge en el puerto `8102` y envía el CSV a FastAPI (`8101`). No valida nada a propósito: mide el viaje extra por la red.
 
 ```powershell
 .\mvnw.cmd -DskipTests package
